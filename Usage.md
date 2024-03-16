@@ -25,7 +25,7 @@ If any other NFC Target is detected(e.g. MiFare Classic Card), data will be publ
 }
 ```
 
-### 2. Lock State
+## 2. Lock State
 
 HAP implements a target state architecture, updating the state of a HomeKit entity is achieved as follows:
 
