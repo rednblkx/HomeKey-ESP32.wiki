@@ -4,3 +4,4 @@ This is where you will find all the information needed to get you started.
 
 1. [Preparations](./Prerequisites)
 2. [Setting up](./Setup)
+3. [Usage](./Usage)
