@@ -1,3 +1,4 @@
+## Hardware and Software
 Before we start make sure you have the following installed and/or setup:
 
 - A development board with a ESP32 chip, any board should be fine as long as it has the original ESP32 chip and **not** one of the newer iterations(e.g. ESP32-S2)
@@ -8,3 +9,21 @@ Before we start make sure you have the following installed and/or setup:
 - PlatformIO, you can find info regarding installation & setup [here](https://platformio.org/install/cli)
   - Recommend going the [PlatformIO IDE](https://docs.platformio.org/en/latest/integration/ide/vscode.html#installation) route since using the terminal is not for the faint of heart, PlatformIO IDE is an extension for VSCode which is a text editor/IDE with a graphical interface
   - PlatformIO IDE integrates with VSCode's toolbar by providing easy to access buttons for all main operations among which are Build, Upload and Serial Port Monitor, see [here](https://docs.platformio.org/en/latest/integration/ide/vscode.html#platformio-toolbar) for more
+
+## NFC Module Wiring
+
+The project follows the Arduino default wiring for the SPI protocol which is the following:
+
+```
+GPIO18 - SCK
+
+GPIO19 - MISO
+
+GPIO23 - MOSI
+
+GPIO5 - SS
+```
+
+For a D1 Mini the pins would be located here
+
+![image](https://github.com/rednblkx/HomeKey-ESP32/assets/29458132/faf15980-eefb-4b82-a4a3-d5d85053c74e)
