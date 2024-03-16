@@ -43,7 +43,7 @@ What we need to do is amend the value by replacing the text enclosed in `""` lik
 ```
 For the values without quotes just replace the value.
 
-### 1.2. MQTT
+## 1.2. MQTT
 The project is exclusively using [MQTT](https://en.wikipedia.org/wiki/MQTT) for updating state and publishing authentication data.
 This also means that you might see Lock the in the Home app "stuck in a loop" if you don't have automations setup to ingest the MQTT data and handle the update of the state.
 
