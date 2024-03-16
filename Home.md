@@ -2,5 +2,5 @@ Welcome to the HomeKey-ESP32 wiki!
 
 This is where you will find all the information needed to get you started.
 
-1. [Preparations](./Preparations)
+1. [Preparations](./Prerequisites)
 2. [Setting up](./Setup)
