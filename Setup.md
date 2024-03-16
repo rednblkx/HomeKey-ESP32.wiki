@@ -61,6 +61,8 @@ If you are using `PlatformIO IDE` which is the VSCode extension of PlatformIO, a
 
 If everything went well you should see ${{\color{green}{\textsf{SUCCESS}}}}\$.
 
+If you are using PlatformIO Core, you probably know what you are doing, but either way, you just need to run `platformio run -t upload`
+
 ## 3. WIFI
 
 Currently the WiFi can either be configured from the terminal or with the help of the HomeSpan's Configuration Mode for which a GPIO pin needs to be assigned to a button(see [Configuration File](#configuration-file)), more info about the Configuration Mode can be found on HomeSpan's wiki [here](https://github.com/HomeSpan/HomeSpan/blob/master/docs/UserGuide.md#device-configuration-mode)
