@@ -61,7 +61,7 @@ If you are using `PlatformIO IDE` which is the VSCode extension of PlatformIO, a
 
 If everything went well you should see ${{\color{green}{\textsf{SUCCESS}}}}\$.
 
-### 3. WIFI
+## 3. WIFI
 
 Currently the WiFi can either be configured from the terminal or with the help of the HomeSpan's Configuration Mode for which a GPIO pin needs to be assigned to a button(see [Configuration File](#configuration-file)), more info about the Configuration Mode can be found on HomeSpan's wiki [here](https://github.com/HomeSpan/HomeSpan/blob/master/docs/UserGuide.md#device-configuration-mode)
 
@@ -75,7 +75,7 @@ To connect it to WiFi there are three options
   - Hold the button for 3 seconds to execute the action
   - Same steps as when starting the AP from terminal apply, connect to the `HomeSpan-Setup` network with the password `homespan`
 
-### 4. HomeKit
+## 4. HomeKit
 
 The pairing code is the default `466-37-726` from the HomeSpan library that can be found in their documentation [here](https://github.com/HomeSpan/HomeSpan/blob/master/docs/UserGuide.md#pairing-to-homekit). This can be changed at runtime from the terminal. 
 
