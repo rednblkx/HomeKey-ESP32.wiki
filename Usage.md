@@ -1,6 +1,7 @@
 
-### The project is exclusively using [MQTT](https://en.wikipedia.org/wiki/MQTT) for updating state and publishing authentication data.
-### This also means that you might see the Lock in the Home app "stuck in a loop" if you don't have automations setup to ingest the MQTT data and handle the update of the state.
+**The project is exclusively using [MQTT](https://en.wikipedia.org/wiki/MQTT) for updating state and publishing authentication data.**
+
+**This also means that you might see the Lock in the Home app "stuck in a loop" if you don't have automations setup to ingest the MQTT data and handle the update of the state**.
 
 ## 1. Data Format
 
