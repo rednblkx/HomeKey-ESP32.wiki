@@ -47,7 +47,7 @@ Alternatively to setting the current and target states separately, you can also 
 
 I trust that you know your way around a basic automation so i won't clutter this page with that but in case you need any help, don't hesitate to contact me or open a discussion on this repository.
 
-## Tags
+### Tags
 
 This projects has integration with Home Assistant's [Tags](https://www.home-assistant.io/integrations/tag/) through MQTT Discovery which is published on every boot.
 
