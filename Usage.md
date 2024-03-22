@@ -7,7 +7,7 @@
 
 Let's first take a look at how the data coming from ESP32 is formatted.
 
-### HomeKey
+### 1.1 HomeKey
 
 HomeKey Authentication data is published to the `MQTT_AUTH_TOPIC` topic upon a successful HomeKey transaction in JSON format with the following data structure:
 
@@ -30,7 +30,7 @@ If any other NFC Target is detected(e.g. MiFare Classic Card), data will be publ
 }
 ```
 
-### Lock State
+### 1.2 Lock State
 
 HAP implements a target state architecture, updating the state of a HomeKit entity is achieved as follows:
 
