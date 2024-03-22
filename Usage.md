@@ -2,7 +2,11 @@
 ### The project is exclusively using [MQTT](https://en.wikipedia.org/wiki/MQTT) for updating state and publishing authentication data.
 ### This also means that you might see the Lock in the Home app "stuck in a loop" if you don't have automations setup to ingest the MQTT data and handle the update of the state.
 
-## 1. HomeKey
+## 1. Data Format
+
+Let's first take a look at how the data coming from ESP32 is formatted.
+
+### HomeKey
 
 HomeKey Authentication data is published to the `MQTT_AUTH_TOPIC` topic upon a successful HomeKey transaction in JSON format with the following data structure:
 
@@ -25,7 +29,7 @@ If any other NFC Target is detected(e.g. MiFare Classic Card), data will be publ
 }
 ```
 
-## 2. Lock State
+### Lock State
 
 HAP implements a target state architecture, updating the state of a HomeKit entity is achieved as follows:
 
@@ -39,8 +43,12 @@ HAP implements a target state architecture, updating the state of a HomeKit enti
 
 Alternatively to setting the current and target states separately, you can also set them all at once by publishing the value `0` for `UNLOCK` or `1` for `LOCK` to the `MQTT_SET_STATE_TOPIC` topic. You might have noticed i didn't mentioned the other two states from above and that is because you cannot have a target state `JAMMED` or `UNKNOWN` as that is not a valid value per HAP spec and also who wants their lock to be `JAMMED` 🤨
 
-## 3. Home Assistant Tags
+## 2. Home Assistant 
 
-This projects has integration with Home Assistant's [Tags](https://www.home-assistant.io/integrations/tag/) and there's nothing needed from your side for it's configuration as it is all done through MQTT Discovery at boot.
+I trust that you know your way around a basic automation so i won't clutter this page with that but in case you need any help, don't hesitate to contact me or open a discussion on this repository.
+
+## Tags
+
+This projects has integration with Home Assistant's [Tags](https://www.home-assistant.io/integrations/tag/) through MQTT Discovery which is published on every boot.
 
 If you look in the Tags section of your Home Assistant instance you should see some (new) tags in the list, assuming that Home Assistant's MQTT integration is configured with the same MQTT broker as the ESP32 and the discovery prefix was not changed from the default `homeassistant`.
