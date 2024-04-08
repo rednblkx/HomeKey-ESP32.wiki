@@ -15,6 +15,10 @@ Make sure you have the following installed and/or setup:
 The project follows the Arduino default wiring for the SPI protocol which is the following:
 
 ```
+VCC - VCC
+
+GND - GND
+
 GPIO18 - SCK
 
 GPIO19 - MISO
