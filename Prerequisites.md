@@ -12,6 +12,8 @@ Make sure you have the following installed and/or setup:
 
 ## NFC Module Wiring
 
+**Important Note:** Both the ESP32 and the PN532 have to be using the same power supply otherwise they won’t be able to communicate.
+
 The project follows the Arduino default wiring for the SPI protocol which is the following:
 
 ```
