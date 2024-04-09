@@ -25,7 +25,7 @@ The project follows the Arduino default wiring for the SPI protocol which is the
 |    GPIO23   | <-> |    MOSI   |
 |    GPIO5    | <-> |    SS     |
 
-*Preferably this should be connected to 5V but 3.3V should also work.
+*3.3V from the 3V3 pin should also work, however, only 5V from the VCC pin has been extensively tested.
 
 For the MH-ET D1 Mini, the related SPI pins would be located here
 
