@@ -16,20 +16,17 @@ Make sure you have the following installed and/or setup:
 
 The project follows the Arduino default wiring for the SPI protocol which is the following:
 
-```
-VCC - VCC
+| ESP32 Pin   | <-> | PN532 Pin |
+| ----------- | --- | --------- |
+|     VCC*    | <-> |    VCC*   |
+|     GND     | <-> |    GND    |
+|    GPIO18   | <-> |    SCK    |
+|    GPIO19   | <-> |    MISO   |
+|    GPIO23   | <-> |    MOSI   |
+|    GPIO5    | <-> |    SS     |
 
-GND - GND
+*Preferably this should be connected to 5V but 3.3V should also work.
 
-GPIO18 - SCK
-
-GPIO19 - MISO
-
-GPIO23 - MOSI
-
-GPIO5 - SS
-```
-
-For a D1 Mini the pins would be located here
+For the MH-ET D1 Mini, the related SPI pins would be located here
 
 ![image](https://github.com/rednblkx/HomeKey-ESP32/assets/29458132/faf15980-eefb-4b82-a4a3-d5d85053c74e)
