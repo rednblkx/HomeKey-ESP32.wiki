@@ -12,7 +12,7 @@ See below for more info about the lock state and custom states.
 
 ### 1.1 Handling Lock State
 
-Whenever the lock state would be changed, either through MQTT or the Home App, the value would then be published on the `MQTT_STATE_TOPIC` topic and if `MQTT_CUSTOM_STATE_ENABLED` is enabled also on the `MQTT_CUSTOM_STATE_TOPIC` topic according to its assignments, more on that below.
+Whenever the lock state would be changed, either through MQTT or the Home App, the value would then be published on the `MQTT_STATE_TOPIC` topic and if `MQTT_CUSTOM_STATE_ENABLED` is enabled also on the `MQTT_CUSTOM_STATE_TOPIC` topic according to its assignments, more on that below. Note that the topic `MQTT_STATE_TOPIC` is marked as retained.
 
 Below you can find all the values that can be expected on the `MQTT_STATE_TOPIC` topic:
 
@@ -36,6 +36,8 @@ HAP implements a target state architecture, updating the state of a HomeKit enti
 - 2 - `JAMMED`
 - 3 - `UNKNOWN`
 
+The state `UNLOCKING`(4) and `LOCKING`(5) is only used on the context of the `MQTT_STATE_TOPIC` topic and is being published whenever the target state is set to either of the two possible values(`UNLOCK`(0) or `LOCK`(1)) accordingly.
+
 Alternatively to setting the current and target states separately, you can also set them all at once by publishing the value `0` for `UNLOCK` or `1` for `LOCK` to the `MQTT_SET_STATE_TOPIC` topic. You might have noticed i didn't mentioned the other two states from above and that is because you cannot have a target state `JAMMED` or `UNKNOWN` as that is not a valid value per HAP spec and also who wants their lock to be `JAMMED` 🤨.
 
 If you have `MQTT_HOMEKEY_ALWAYS_UNLOCK` or `MQTT_HOMEKEY_ALWAYS_LOCK` enabled then upon a succesful HomeKey authentication, the lock state will be set accordingly and published to `MQTT_STATE_TOPIC`, however, if **neither** of those options are enabled then the state will remain as it is and nothing will be published to `MQTT_STATE_TOPIC`, only the `MQTT_AUTH_TOPIC` topic will receive data.
@@ -47,8 +49,6 @@ Quick recap:
 3. You can set the target state on the `MQTT_SET_TARGET_STATE_TOPIC` topic
 4. You can set both the current and the target state on the `MQTT_SET_STATE_TOPIC` topic
 5. You can enable `MQTT_HOMEKEY_ALWAYS_UNLOCK` or `MQTT_HOMEKEY_ALWAYS_LOCK` so it always sets and publishes the value of `UNLOCK` or `LOCK` respectively on every successful HomeKey authentication.
-
-The state `UNLOCKING`(4) and `LOCKING`(5) is only used on the context of the `MQTT_STATE_TOPIC` topic and is being published whenever the target state is set to either of the two possible values(`UNLOCK`(0) or `LOCK`(1)) accordingly.
 
 ### 1.1.1 MQTT Custom States
 
@@ -91,7 +91,7 @@ If any other NFC Target is detected(e.g. MiFare Classic Card), data will be publ
 
 ## 3. Home Assistant 
 
-This project integrates with Home Assistant through MQTT Discovery and are able to control the Lock from Home Assistant if `DISCOVERY` is enabled, by default `DISCOVERY` is disabled.
+This project integrates with Home Assistant through MQTT Discovery and are able to control the Lock from Home Assistant if `DISCOVERY` is enabled, by default `DISCOVERY` is disabled. As part of the requirement to integrate with HASS, MQTT Last Will and Testament(LWT) is also configured and the status is published at the topic `<MQTT_CLIENTID>/status` with the payload `online` as retained and when it goes offline it is replaced with `offline`.
 
 I trust that you know your way around automations so i won't clutter this page with that but in case you need any help, don't hesitate to contact me or open a discussion on this repository.
 
