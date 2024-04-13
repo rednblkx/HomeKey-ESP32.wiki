@@ -25,6 +25,8 @@ Below you can find all the values that can be expected on the `MQTT_STATE_TOPIC`
   - LOCKING = 5
 ```
 
+The state `UNLOCKING`(4) and `LOCKING`(5) is only used on the context of the `MQTT_STATE_TOPIC` topic and is being published whenever the target state is set to either of the two possible values(`UNLOCK`(0) or `LOCK`(1)) accordingly.
+
 HAP implements a target state architecture, updating the state of a HomeKit entity is achieved as follows:
 
 1. Setting the target state, which is the desired state of the lock and what gives it an "Unlocking" or "Locking" UI cue in the Home app, this occurs when you interact with the lock in the Home App or you can set it manually by publishing the value `0` for `UNLOCK` or `1` for `LOCK` to the `MQTT_SET_TARGET_STATE_TOPIC` topic
@@ -35,8 +37,6 @@ HAP implements a target state architecture, updating the state of a HomeKit enti
 - 1 - `LOCK`
 - 2 - `JAMMED`
 - 3 - `UNKNOWN`
-
-The state `UNLOCKING`(4) and `LOCKING`(5) is only used on the context of the `MQTT_STATE_TOPIC` topic and is being published whenever the target state is set to either of the two possible values(`UNLOCK`(0) or `LOCK`(1)) accordingly.
 
 Alternatively to setting the current and target states separately, you can also set them all at once by publishing the value `0` for `UNLOCK` or `1` for `LOCK` to the `MQTT_SET_STATE_TOPIC` topic. You might have noticed i didn't mentioned the other two states from above and that is because you cannot have a target state `JAMMED` or `UNKNOWN` as that is not a valid value per HAP spec and also who wants their lock to be `JAMMED` 🤨.
 
