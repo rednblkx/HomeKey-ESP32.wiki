@@ -4,7 +4,7 @@
 
 **This also means that you might see the Lock in the Home app "stuck in a loop" if you don't have automations setup to ingest the MQTT data and handle the update of the state**.
 
-Whenever a HomeKey would get authenticated, a.k.a tap the phone and get a check mark, data that identifies that device would be published to the `MQTT_AUTH_TOPIC`(see [HomeKey data format](#111-homekey) below). Additionally if you enabled `MQTT_CUSTOM_STATE_ENABLED` and defined its topics(`MQTT_CUSTOM_STATE_TOPIC` and `MQTT_CUSTOM_STATE_CTRL_TOPIC`), it will also publish the toggled state according to how `customLockActions` was assigned.
+Whenever a HomeKey would get authenticated, a.k.a tap the phone and get a check mark, data that identifies that device would be published to the `MQTT_AUTH_TOPIC`(see [HomeKey data format](#111-homekey) below). Additionally if you enabled `MQTT_CUSTOM_STATE_ENABLED` and defined its topics(`MQTT_CUSTOM_STATE_TOPIC` and `MQTT_CUSTOM_STATE_CTRL_TOPIC`), it will also publish the toggled state according to how `customLockStates` was assigned.
 
 If you enabled `MQTT_HOMEKEY_ALWAYS_UNLOCK` or `MQTT_HOMEKEY_ALWAYS_LOCK` then it will always send the `UNLOCK` or `LOCK` state as assigned on `customLockActions`.
 
@@ -52,17 +52,19 @@ Quick recap:
 
 ### 1.1.1 MQTT Custom States
 
-In addition to the above, as mentioned in the introduction you can also enable `MQTT_CUSTOM_STATE_ENABLED` which allows you to assign additional topics for setting the internal state(`MQTT_CUSTOM_STATE_CTRL_TOPIC`) and publishing the state(`MQTT_CUSTOM_STATE_TOPIC`) that accept custom values as assigned in `customLockActions` and `customLockStates`, this can be useful if you have a lock with an MQTT API and want to leverage this to interact directly with the lock and often has different values than HAP for all its states.
+In addition to the above, as mentioned in the introduction you can also enable `MQTT_CUSTOM_STATE_ENABLED` which allows you to assign additional topics for setting the internal state(`MQTT_CUSTOM_STATE_CTRL_TOPIC`) and publishing the state(`MQTT_CUSTOM_STATE_TOPIC`) that accept custom values as assigned in `customLockStates` and `customLockActions` respectively, this can be useful if you have a lock with an MQTT API and want to leverage this to interact directly with the lock and often has different values than HAP for all its states.
 
-If you have `MQTT_HOMEKEY_ALWAYS_UNLOCK` or `MQTT_HOMEKEY_ALWAYS_LOCK` enabled then upon a succesful HomeKey authentication, the lock state will be set accordingly and published to `MQTT_CUSTOM_STATE_TOPIC` according to the custom values set in `customLockActions`, however, contrary to the `MQTT_STATE_TOPIC` topic, when `MQTT_CUSTOM_STATE_ENABLED` is enabled and if **neither** of the two "always" options are enabled then the state is toggled and published to `MQTT_CUSTOM_STATE_TOPIC` in addition to the homekey data to the `MQTT_AUTH_TOPIC` topic.
+If you have `MQTT_HOMEKEY_ALWAYS_UNLOCK` or `MQTT_HOMEKEY_ALWAYS_LOCK` enabled then upon a succesful HomeKey authentication, the lock state will be set accordingly and published to the `MQTT_CUSTOM_STATE_TOPIC` topic according to the values set in `customLockActions`, however, contrary to the `MQTT_STATE_TOPIC` topic, when `MQTT_CUSTOM_STATE_ENABLED` is enabled and if **neither** of the two "always" options are enabled then the flipped state is published to `MQTT_CUSTOM_STATE_TOPIC` in addition of the homekey data to the `MQTT_AUTH_TOPIC` topic.
+
+Important to mention that upon a succesful HomeKey authentication, the HomeKit state is automatically updated only if you have `MQTT_HOMEKEY_ALWAYS_UNLOCK` or `MQTT_HOMEKEY_ALWAYS_LOCK` enabled, otherwise it needs to be done through the appropriate topics(e.g. `MQTT_CUSTOM_STATE_CTRL_TOPIC`).
 
 Quick recap:
 
 1. You can enable custom states by setting `MQTT_CUSTOM_STATE_ENABLED` to `1`
 2. State and Control topics can be set on `MQTT_CUSTOM_STATE_TOPIC` and `MQTT_CUSTOM_STATE_CTRL_TOPIC` respectively
-3. On `customLockStates` you can assign custom values to which the HomeKit states will be translated to and published on the `MQTT_CUSTOM_STATE_TOPIC` topic
-4. On `customLockActions` you can assign custom values that are accepted on `MQTT_CUSTOM_STATE_CTRL_TOPIC` and will be translated to their HomeKit equivalents
-5. You can enable `MQTT_HOMEKEY_ALWAYS_UNLOCK` or `MQTT_HOMEKEY_ALWAYS_LOCK` so it always sets and publishes the value of `UNLOCK` or `LOCK` respectively according to the custom values set in `customLockActions` on every successful HomeKey authentication and if neither option is enabled then the state will be toggled and then published to the `MQTT_CUSTOM_STATE_TOPIC` according to the custom values set in `customLockActions`
+3. On `customLockActions` you can assign custom values to which the HomeKit states will be translated to and published on the `MQTT_CUSTOM_STATE_TOPIC` topic
+4. On `customLockStates` you can assign custom values that are accepted on `MQTT_CUSTOM_STATE_CTRL_TOPIC` and will be translated to their HomeKit equivalents
+5. You can enable `MQTT_HOMEKEY_ALWAYS_UNLOCK` or `MQTT_HOMEKEY_ALWAYS_LOCK` so it always sets and publishes the value of `UNLOCK` or `LOCK` respectively according to the custom values set in `customLockActions` on every successful HomeKey authentication and if neither option is enabled then a flipped state will be published to the `MQTT_CUSTOM_STATE_TOPIC` according to the custom values set in `customLockActions`
 
 ## 2. HomeKey Data
 
