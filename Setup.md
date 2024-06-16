@@ -8,9 +8,9 @@ If you are looking to define default values, see the [Old Setup](./Old%20Setup.m
 
 Firmware binaries are available on the [releases](https://github.com/rednblkx/HomeKey-ESP32/releases) page and come in three files as follows:
 
-- `firmware_merged.bin` - this is to be used flashed with esptool.py at offset 0x0
-- `firmware.bin` - this is meant for OTA or to be flashed with esptool.py at offset 0x20000 (app0) and 0x200000 (app1)
-- `littlefs.bin` - this includes the HTML files for the Web Interface and is included as it needs to be flashed separately on offset 0x3e0000
+- `firmware_merged.bin` - this is to be flashed with esptool.py at offset 0x0
+- `firmware.bin` - this is meant for OTA or to be flashed with `esptool.py` at offset 0x20000 (app0) and 0x200000 (app1)
+- `littlefs.bin` - this includes the HTML files for the Web Interface and needs to be flashed on offset 0x3e0000 or OTA with `espota.py`, more info about OTA [here](../Updates)
 
 When updating, it's recommended to do it via OTA as HomeSpan contains some checks to assure it's at least a somewhat valid image.
 
