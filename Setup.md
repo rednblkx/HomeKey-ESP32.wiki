@@ -20,7 +20,7 @@ In order to flash the firmware is recommended to use [esptool](https://github.co
 
 If you are flashing a new device use the command: `python esptool.py write_flash 0x0 <firmware_merged.bin>`
 
-If you are updating a device use the command: `python esptool.py write_flash 0x20000 <firmware_merged.bin> 0x3e0000 <littlefs.bin>`
+If you are updating a device use the command: `python esptool.py write_flash 0x20000 <firmware.bin> 0x200000 <firmware.bin> 0x3e0000 <littlefs.bin>`
 
 If you are encountering issues with the firmware at start e.g. reset loops, try erasing the flash with `python esptool.py erase_flash` and flash again the firmware, if that's not helping, reach out on the [Discord server](https://discord.gg/uS6bpcDk)
 
