@@ -4,7 +4,7 @@
 
 **This also means that you might see the Lock in the Home app "stuck in a loop" if you don't have automations setup to ingest the MQTT data and handle the update of the state**.
 
-Whenever a HomeKey would get authenticated, a.k.a tap the phone and get a check mark, data that identifies that device would be published to the `MQTT_AUTH_TOPIC`(see [HomeKey data format](#111-homekey) below). Additionally if you enabled `MQTT_CUSTOM_STATE_ENABLED` and defined its topics(`MQTT_CUSTOM_STATE_TOPIC` and `MQTT_CUSTOM_STATE_CTRL_TOPIC`), it will also publish the toggled state according to how `customLockStates` was assigned.
+Whenever a HomeKey would get authenticated, a.k.a tap the phone and get a check mark, data that identifies that device would be published to the `MQTT_AUTH_TOPIC`(see [HomeKey data format](#2-homekey-data) below). Additionally if you enabled `MQTT_CUSTOM_STATE_ENABLED` and defined its topics(`MQTT_CUSTOM_STATE_TOPIC` and `MQTT_CUSTOM_STATE_CTRL_TOPIC`), it will also publish the toggled state according to how `customLockStates` was assigned.
 
 If you enabled `MQTT_HOMEKEY_ALWAYS_UNLOCK` or `MQTT_HOMEKEY_ALWAYS_LOCK` then it will always send the `UNLOCK` or `LOCK` state as assigned on `customLockActions`.
 
@@ -90,15 +90,3 @@ If any other NFC Target is detected(e.g. MiFare Classic Card), data will be publ
   "uid": "00000000" # This is the ID of the NFC Tag
 }
 ```
-
-## 3. Home Assistant 
-
-This project integrates with Home Assistant through MQTT Discovery and are able to control the Lock from Home Assistant if `DISCOVERY` is enabled, by default `DISCOVERY` is disabled. As part of the requirement to integrate with HASS, MQTT Last Will and Testament(LWT) is also configured and the status is published at the topic `<MQTT_CLIENTID>/status` with the payload `online` as retained and when it goes offline it is replaced with `offline`.
-
-I trust that you know your way around automations so i won't clutter this page with that but in case you need any help, don't hesitate to contact me or open a discussion on this repository.
-
-### 3.1 Tags
-
-This project has integration with Home Assistant's [Tags](https://www.home-assistant.io/integrations/tag/) through MQTT Discovery which is published on every boot if `DISCOVERY` is enabled, by default `DISCOVERY` is disabled.
-
-If you look in the Tags section of your Home Assistant instance you should see some (new) tags in the list, assuming that Home Assistant's MQTT integration is configured with the same MQTT broker as the ESP32 and the discovery prefix was not changed from the default `homeassistant`. From there you can name each tags to be more easily identified and also be redirected to the "Automation Editor" screen where you can create an automation using one of the tags as a trigger.

@@ -1,114 +1,37 @@
-I'll start this off by mentioning that the project does not currently implement a web interface(though it is in the works) and so the code will need to be compiled locally to embed the configuration values for MQTT and others, and will try to make this as straightforward as i can.
-
 ## 1. Configuration
 
-Before we get to compile the code, we need to modify the [`config.h`](https://github.com/rednblkx/HomeKey-ESP32/blob/24728a53fc3e0e8b121b98e50d5f3477f632138d/src/config.h) file located in the [`src`](https://github.com/rednblkx/HomeKey-ESP32/tree/24728a53fc3e0e8b121b98e50d5f3477f632138d/src) folder.
+Starting with version `0.3`, a web interface has been implemented so all configuration will be done from there. See [WebUI](./WebUI.md) for more information
 
-The file should look like this
+If you are looking to define default values, see the [Old Setup](./Old%20Setup.md) page for information about the `config.h` file and compilation.
 
-```cpp
-// Custom Lock States to be used in MQTT_CUSTOM_STATE_CTRL_TOPIC
-enum customLockStates
-{
-  C_LOCKED = 1,
-  C_UNLOCKING = 2,
-  C_UNLOCKED = 3,
-  C_LOCKING = 4,
-  C_JAMMED = 254,
-  C_UNKNOWN = 255
-};
-// Custom Lock Actions to be used in MQTT_CUSTOM_STATE_TOPIC
-enum customLockActions
-{
-  UNLOCK = 1,
-  LOCK = 2
-};
+## 2. Flashing
 
-// MQTT Broker Settings
-#define MQTT_HOST "0.0.0.0" //IP adress of mqtt broker
-#define MQTT_PORT 1883 //Port of mqtt broker
-#define MQTT_CLIENTID "homekey_mqtt" //client-id to connect to mqtt broker
-#define MQTT_USERNAME "username"  //username to connect to mqtt broker
-#define MQTT_PASSWORD "password"  //password to connect to mqtt broker
+Firmware binaries are available on the [releases](https://github.com/rednblkx/HomeKey-ESP32/releases) page and come in three files as follows:
 
-//MQTT Flags
-#define MQTT_CUSTOM_STATE_ENABLED 0 // Flag to enable the use of custom states and relevant MQTT Topics
-#define MQTT_HOMEKEY_ALWAYS_UNLOCK 0 // Flag indicating if a successful Homekey authentication should always set and publish the unlock state
-#define MQTT_HOMEKEY_ALWAYS_LOCK 0  // Flag indicating if a successful Homekey authentication should always set and publish the lock state
+- `firmware_merged.bin` - this is to be used flashed with esptool.py at offset 0x0
+- `firmware.bin` - this is meant for OTA or to be flashed with esptool.py at offset 0x20000 (app0) and 0x200000 (app1)
+- `littlefs.bin` - this includes the HTML files for the Web Interface and is included as it needs to be flashed separately on offset 0x3e0000
 
-// MQTT Topics
-#define MQTT_CUSTOM_STATE_TOPIC "topic/custom_state" // MQTT Topic for publishing custom lock state
-#define MQTT_CUSTOM_STATE_CTRL_TOPIC "topic/set_custom_state" // MQTT Control Topic with custom lock state
-#define MQTT_AUTH_TOPIC "topic/auth" // MQTT Topic for publishing HomeKey authentication data or RFID UID
-#define MQTT_SET_STATE_TOPIC "topic/set_state" // MQTT Control Topic for the HomeKit lock state (current and target)
-#define MQTT_SET_TARGET_STATE_TOPIC "topic/set_target_state" // MQTT Control Topic for the HomeKit lock target state
-#define MQTT_SET_CURRENT_STATE_TOPIC "topic/set_current_state" // MQTT Control Topic for the HomeKit lock current state
-#define MQTT_STATE_TOPIC "topic/state" // MQTT Topic for publishing the HomeKit lock target state
+When updating, it's recommended to do it via OTA as HomeSpan contains some checks to assure it's at least a somewhat valid image.
 
-//Miscellaneous
-#define HK_CODE "46637726"  //code used for homekit setup
-#define LED_PIN 2 //status led pin, built in is pin 2
-#define OTA_PWD "homespan-ota" //custom password for ota
-#define NAME "HK Lock" //Device name
-#define DISCOVERY 0 //Enable or disable discovery for home assistant tags functionality, set to 1 to enable.
-#define CONTROL_PIN 26 // GPIO Pin for a Configuration Mode button (more info on https://github.com/HomeSpan/HomeSpan/blob/master/docs/UserGuide.md#device-configuration-mode)
-```
+### ESPTOOL
 
-You can see that each line has a comment(//) providing an explanation for what the value is for.
+In order to flash the firmware is recommended to use [esptool](https://github.com/espressif/esptool) that you can get from [here](https://github.com/espressif/esptool/releases) or install through Python's PIP with the command `pip install esptool`
 
-Each line is composed like so
+If you are flashing a new device use the command: `python esptool.py write_flash 0x0 <firmware_merged.bin>`
 
-```cpp
-#define MQTT_HOST "0.0.0.0"
-/*  ^        ^        ^
-    |        |        |
- Keyword    Name    Value
-*/
-```
-What we need to do is amend the value by replacing the text enclosed in `""` like so
+If you are updating a device use the command: `python esptool.py write_flash 0x20000 <firmware_merged.bin> 0x3e0000 <littlefs.bin>`
 
-```cpp
-#define MQTT_HOST "10.0.0.28"
-```
-For the values without quotes just replace the value.
-
-## 2. Compiling
-
-Believe it or not but this is actually the easiest step 😁.
-
-If you are using `PlatformIO IDE` which is the VSCode extension of PlatformIO, all you need to do is the following:
-
-1. Open the Folder in VSCode
-2. Wait for PlatformIO to finish configuring the project, you should see a notification on the bottom right of the window with the progress
-  - If it feels like it's taking forever, don't worry, it's not frozen or something, git is just slow at downloading sometimes for some of the dependencies for some reason
-3. Click the upload button located at the bottom of the window, it's the one with a right arrow ➡️
-
-![image](https://github.com/rednblkx/HomeKey-ESP32/assets/29458132/02018659-8a0a-45a0-8f61-9384b9aa1aa3)
-
-4. A panel will open on the bottom of VSCode and the compilation should now start.
-5. Make yourself a cup of coffee ☕ 🙂, walk the dog 🐶 as this will take a minute depending on the processing power of your system 
-
-If everything went well you should see ${{\color{green}{\textsf{SUCCESS}}}}\$.
-
-If you are using PlatformIO Core, you probably know what you are doing, but either way, you just need to run `platformio run -t upload`
+If you are encountering issues with the firmware at start e.g. reset loops, try erasing the flash with `python esptool.py erase_flash` and flash again the firmware, if that's not helping, reach out on the [Discord server](https://discord.gg/uS6bpcDk)
 
 ## 3. WIFI
 
-Currently the WiFi can either be configured from the terminal or with the help of the HomeSpan's Configuration Mode for which a GPIO pin needs to be assigned to a button(see [Configuration File](#configuration-file)), more info about the Configuration Mode can be found on HomeSpan's wiki [here](https://github.com/HomeSpan/HomeSpan/blob/master/docs/UserGuide.md#device-configuration-mode)
+From version `0.3`, HomeSpan is configured to autostart an Access Point and can be used as follows:
 
-To connect it to WiFi there are three options
-- Open the serial terminal, press <kbd>W</kbd> + <kbd>Return</kbd>
-  - Now it should start searching for networks and after a few seconds a list of names should appear from which you can select using their respective numbers or just type the name   manually.
-- Open the serial terminal, press <kbd>A</kbd> to start a temporary Access Point
-  - Connect to the Wifi network "HomeSpan-Setup" with the password `homespan` and if you are on a phone it should automatically open up the page where you can configure the Wifi credentials, alternatively once connected to the AP you can access the page manually on `http://192.168.4.1/hotspot-detect.html`
-- Enter Configuration Mode by pressing the Control Button for 3 seconds, at which point the Status LED should begin to flash rapidly (10 times per second). Upon releasing the button the device will switch into the Device Configuration Mode.
-  - Press the button briefly two times(with a brief pause in-between) and the Status LED should now blink three times with a pause in-between indicating Action 3 is selected which is *Launch HomeSpan’s temporary WiFi network*
-  - Hold the button for 3 seconds to execute the action
-  - Same steps as when starting the AP from terminal apply, connect to the `HomeSpan-Setup` network with the password `homespan`
+- Connect to the Wifi network "HomeSpan-Setup" with the password `homespan` and after a couple seconds it should automatically open up the page where you can configure the Wifi credentials, alternatively once connected to the AP you can access the page manually on `http://192.168.4.1/hotspot-detect.html`
 
 ## 4. HomeKit
 
-The pairing code is the default `466-37-726` from the HomeSpan library that can be found in their documentation [here](https://github.com/HomeSpan/HomeSpan/blob/master/docs/UserGuide.md#pairing-to-homekit). This can be changed at runtime from the terminal. 
+The pairing code is the default `466-37-726` from the HomeSpan library that can be found in their documentation [here](https://github.com/HomeSpan/HomeSpan/blob/master/docs/UserGuide.md#pairing-to-homekit). This can be changed when configuring WiFi through the Access Point or from the serial terminal.
 
-For any informations regarding the HomeKit implementation not related to the HomeKey feature, please see the repository for HomeSpan [here](https://github.com/HomeSpan/HomeSpan) where you will also found the documentation.
-
+For any informations regarding the HomeKit implementation not related to the HomeKey feature, please visit the HomeSpan repository [here](https://github.com/HomeSpan/HomeSpan) where you can find the documentation.

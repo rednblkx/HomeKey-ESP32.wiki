@@ -30,3 +30,7 @@ The project follows the Arduino default wiring for the SPI protocol which is the
 For the MH-ET D1 Mini, the related SPI pins would be located here
 
 ![image](https://github.com/rednblkx/HomeKey-ESP32/assets/29458132/faf15980-eefb-4b82-a4a3-d5d85053c74e)
+
+For an ESP32-C3 Dev Board, the SPI Pins are SS: 7, SCK: 4, MISO: 5, MOSI: 6
+
+![c3](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/_images/esp32-c3-devkitm-1-v1-pinout.png)
