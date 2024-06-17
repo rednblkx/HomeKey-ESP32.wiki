@@ -1,4 +1,7 @@
 ## Hardware and Software
+
+**Important Note:** Make sure to use a stable power supply, recommend not using the USBs of a computer beyond flashing, especially MacBooks as they don’t supply enough current and results in unexpected behavior of the ESP32 and/or PN532.
+
 Make sure you have the following installed and/or setup:
 
 - A development board with an ESP32 chip, any board should be fine as long as it has the original ESP32 chip and **not** one of the newer iterations(e.g. ESP32-S2)
