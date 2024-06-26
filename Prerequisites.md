@@ -7,6 +7,7 @@ Make sure you have the following installed and/or setup:
 - A development board with an ESP32 chip, any board should be fine as long as it has the original ESP32 chip and **not** one of the newer iterations(e.g. ESP32-S2)
 - A PN532 NFC Module
   - This needs to use the SPI protocol
+    - Avoid using wires longer than 15cm or you’ll run into stability issues
     - For the red board from Elechouse, there should be a [DIP Switch](https://en.wikipedia.org/wiki/DIP_switch) on it and a small table to the side that indicates the switches states for each protocol, for SPI this should be 0 and 1 which means left ⬅️ switch down ⬇️ and right ➡️ switch up ⬆️
   - **Please be aware** that some clones of this modules have cheap components that are going to cause issues of instability and signal range
 - PlatformIO, you can find info regarding installation & setup [here](https://platformio.org/install)
