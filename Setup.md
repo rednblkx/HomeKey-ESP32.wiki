@@ -38,4 +38,6 @@ The pairing code is the default `466-37-726` from the HomeSpan library that can 
 
 Currently Home Key does not implement any sharing functionality and the only option for others to have the same level of access to your lock(a.k.a have the key in the wallet) is to invite them into your Apple Home, you can find more information about this on Apple's [support page](https://support.apple.com/en-us/102386).
 
+This may change with the launch of iOS 18 and the introduction of the announced "Guest Access" feature, not sure if this includes Home Key but evidence on the Matter side of things suggest it is.
+
 For any informations regarding the HomeKit implementation not related to the Home Key feature, visit HomeSpan's documentation [here](https://github.com/HomeSpan/HomeSpan/tree/master/docs)
