@@ -1,6 +1,6 @@
 ## 1. Configuration
 
-Starting with version `0.3`, a web interface has been implemented so all configuration will be done from there. See [WebUI](./WebUI.md) for more information
+Starting with version `0.3`, a web interface has been implemented and so all configuration will be done from there after flashing. See [WebUI](./WebUI.md) for more information
 
 If you are looking to define default values, see the [Old Setup](./Old%20Setup.md) page for information about the `config.h` file and compilation.
 
@@ -34,4 +34,8 @@ From version `0.3`, HomeSpan is configured to autostart an Access Point and can 
 
 The pairing code is the default `466-37-726` from the HomeSpan library that can be found in their documentation [here](https://github.com/HomeSpan/HomeSpan/blob/master/docs/UserGuide.md#pairing-to-homekit). This can be changed when configuring WiFi through the Access Point or from the serial terminal.
 
-For any informations regarding the HomeKit implementation not related to the HomeKey feature, please visit the HomeSpan repository [here](https://github.com/HomeSpan/HomeSpan) where you can find the documentation.
+### 4.1 Home Key Share
+
+Currently Home Key does not implement any sharing functionality and the only option for others to have the same level of access to your lock(a.k.a have the key in the wallet) is to invite them into your Apple Home, you can find more information about this on Apple's [support page](https://support.apple.com/en-us/102386).
+
+For any informations regarding the HomeKit implementation not related to the Home Key feature, visit HomeSpan's documentation [here](https://github.com/HomeSpan/HomeSpan/tree/master/docs)
