@@ -32,7 +32,7 @@ From version `0.3`, HomeSpan is configured to autostart an Access Point and can 
 
 ## 4. HomeKit
 
-The pairing code is the default `466-37-726` from the HomeSpan library that can be found in their documentation [here](https://github.com/HomeSpan/HomeSpan/blob/master/docs/UserGuide.md#pairing-to-homekit). This can be changed when configuring WiFi through the Access Point or from the serial terminal.
+The pairing code is the default `466-37-726` from the HomeSpan library that can be found in their documentation [here](https://github.com/HomeSpan/HomeSpan/blob/master/docs/UserGuide.md#pairing-to-homekit). This can be changed when configuring WiFi through the Access Point, from the Web UI accessible on port 80 or from the serial terminal using command `S <setup code>`. Modifying `config.h` won't change the setup code directly but will provide a default to be shown on the Web UI.
 
 ### 4.1 Home Key Share
 
