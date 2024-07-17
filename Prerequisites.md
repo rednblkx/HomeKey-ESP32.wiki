@@ -4,7 +4,8 @@
 
 Make sure you have the following installed and/or setup:
 
-- A development board with an ESP32 chip, any board should be fine as long as it has the original ESP32 chip and **not** one of the newer iterations(e.g. ESP32-S2)
+- A development board with an ESP32 chip, any board should be fine as long as it has an ESP32 or ESP32-C3 chip, ESP32-S2 and ESP32-S3 are also supported but has to be compiled for it.
+
 - A PN532 NFC Module
   - This needs to use the SPI protocol
     - Avoid using wires longer than 15cm or you’ll run into stability issues
