@@ -11,9 +11,6 @@ Make sure you have the following installed and/or setup:
     - Avoid using wires longer than 15cm or you’ll run into stability issues
     - For the red board from Elechouse, there should be a [DIP Switch](https://en.wikipedia.org/wiki/DIP_switch) on it and a small table to the side that indicates the switches states for each protocol, for SPI this should be 0 and 1 which means left ⬅️ switch down ⬇️ and right ➡️ switch up ⬆️
   - **Please be aware** that some clones of this modules have cheap components that are going to cause issues of instability and signal range
-- PlatformIO, you can find info regarding installation & setup [here](https://platformio.org/install)
-  - Recommend going the [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) route since using the terminal is not for the faint of heart, PlatformIO IDE is an extension for Visual Studio Code which is a text editor/IDE with a graphical interface
-  - PlatformIO IDE integrates with VSCode's toolbar by providing easy to access buttons for all main operations among which are Build, Upload and Serial Port Monitor, see [here](https://docs.platformio.org/en/latest/integration/ide/vscode.html#platformio-toolbar) for more
 
 ## NFC Module Wiring
 
@@ -38,4 +35,4 @@ For the MH-ET D1 Mini, the related SPI pins would be located here
 
 For an ESP32-C3 Dev Board, the SPI Pins are SS: 7, SCK: 4, MISO: 5, MOSI: 6
 
-![c3](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/_images/esp32-c3-devkitm-1-v1-pinout.png)
+![c3](https://docs.espressif.com/projects/esp-dev-kits/en/latest/_images/esp32-c3-devkitm-1-v1-pinout.png)
