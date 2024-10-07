@@ -1,5 +1,3 @@
-I'll start this off by mentioning that the project does not currently implement a web interface(though it is in the works) and so the code will need to be compiled locally to embed the configuration values for MQTT and others, and will try to make this as straightforward as i can.
-
 ## 1. Configuration
 
 Before we get to compile the code, we need to modify the [`config.h`](https://github.com/rednblkx/HomeKey-ESP32/blob/24728a53fc3e0e8b121b98e50d5f3477f632138d/src/config.h) file located in the [`src`](https://github.com/rednblkx/HomeKey-ESP32/tree/24728a53fc3e0e8b121b98e50d5f3477f632138d/src) folder.
