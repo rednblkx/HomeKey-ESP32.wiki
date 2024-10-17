@@ -12,15 +12,15 @@ Make sure you have the following installed and/or setup:
 
 - A PN532 NFC Module
   - The SPI protocol needs to be used
-    - Avoid using long wires between the PN532 and ESP32 or you’ll run into stability issues or connectivity issues
     - For the red board from Elechouse(or clones), there should be a [DIP Switch](https://en.wikipedia.org/wiki/DIP_switch) on it and a small table to the side that indicates the switches states for each protocol, for SPI this should be 0 and 1 which means left ⬅️ switch down ⬇️ and right ➡️ switch up ⬆️
+  - Avoid using long wires between the PN532 and ESP32 or you’ll run into stability issues or connectivity issues
 
 > [!TIP]
 > There are some PCB boards designed by the community that incorporate an ESP32 and a PN532
 >
 > - [@lollokara](https://github.com/lollokara) did a really nice one with an external NFC antenna, RGB LED and 48V input(alongside USB-C), files can be found [here](https://github.com/lollokara/HomeKey-ESP32-PCB) and is available to be ordered from PCBWay [here](https://www.pcbway.com/project/shareproject/ESP32_Homekey_77a119d7.html)
 >
-> - [@darkside9009](https://github.com/darkside9009) also did one ([#120](https://github.com/rednblkx/HomeKey-ESP32/issues/120)) with an integrated NFC antenna, it's not open-source, but the board can be ordered from Amazon [here](https://amzn.eu/d/2nCcl1v)
+> - [@darkside9009](https://github.com/darkside9009) also did one with an integrated NFC antenna, it's not open-source, but the board can be ordered from Amazon [here](https://amzn.eu/d/2nCcl1v)
 
 > [!NOTE]
 > Most PN532 boards that you find online will either have cheap capacitors that causes unstable RF connection and low signal range or either straight up a fake PN532 IC.
