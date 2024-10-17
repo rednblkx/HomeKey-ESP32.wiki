@@ -1,7 +1,10 @@
-## Hardware and Software
+## 1. Hardware and Software
 
 > [!IMPORTANT]
 > Make sure to use a stable power supply, avoid using a Macbook as they generally don’t supply enough current and results in unexpected behavior of the ESP32 and/or PN532.
+
+> [!TIP]
+> Recommend soldering the wires as the DuPont connectors may cause connectivity issues
 
 Make sure you have the following installed and/or setup:
 
@@ -12,12 +15,19 @@ Make sure you have the following installed and/or setup:
     - Avoid using long wires between the PN532 and ESP32 or you’ll run into stability issues or connectivity issues
     - For the red board from Elechouse(or clones), there should be a [DIP Switch](https://en.wikipedia.org/wiki/DIP_switch) on it and a small table to the side that indicates the switches states for each protocol, for SPI this should be 0 and 1 which means left ⬅️ switch down ⬇️ and right ➡️ switch up ⬆️
 
+> [!TIP]
+> There are some PCB boards designed by the community that incorporate an ESP32 and a PN532
+>
+> - [@lollokara](https://github.com/lollokara) did a really nice one with an external NFC antenna, RGB LED and 48V input(alongside USB-C), files can be found [here](https://github.com/lollokara/HomeKey-ESP32-PCB) and is available to be ordered from PCBWay [here](https://www.pcbway.com/project/shareproject/ESP32_Homekey_77a119d7.html)
+>
+> - [@darkside9009](https://github.com/darkside9009) also did one ([#120](https://github.com/rednblkx/HomeKey-ESP32/issues/120)) with an integrated NFC antenna, it's not open-source, but the board can be ordered from Amazon [here](https://amzn.eu/d/2nCcl1v)
+
 > [!NOTE]
 > Most PN532 boards that you find online will either have cheap capacitors that causes unstable RF connection and low signal range or either straight up a fake PN532 IC.
 >
-> Trying to find a good vendor that ships worldwide, will update once available. If you can provide this, please contact me.
+> Trying to find a good vendor that ships worldwide, will update once available. If you can assist with this, please contact me.
 
-## NFC Module Wiring
+## 2. NFC Module Wiring
 
 > [!WARNING]
 > Both the ESP32 and the PN532 have to be using the same power supply otherwise they won’t be able to communicate.
