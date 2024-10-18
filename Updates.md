@@ -12,9 +12,9 @@ As the project is currently written on top of the Arduino framework, the OTA mec
 
 Starting with version `0.3`, firmware binaries are included with releases and those come in three files as follows:
 
-- `firmware_merged.bin` - this is to be used for flashing with esptool.py
-- `firmware.bin` - this is meant for OTA
-- `littlefs.bin` - this includes the HTML files for the Web Interface and only needed for OTA updates as a second step after uploading `firmware.bin`
+- `firmware_merged.bin` - this contains everything(bootloader, app,spiffs), only use it for first flash, DON’T USE TO UPDATE
+- `firmware.bin` - this contains the actual code and is what should be used to update(OTA or Flashing)
+- `littlefs.bin` - this includes the HTML files for the Web Interface and only needed when updating(OTA or Flashing)
 
 The easiest way to proceed with an over-the-air update is to download the firmware from the [Releases](https://github.com/rednblkx/HomeKey-ESP32/releases) page and use the `espota` tool.
 
@@ -27,5 +27,10 @@ Once you acquire `espota`, you can use the following command to upload `firmware
 
 - For Windows  `espota.exe -r -i <address_of_device> -a homespan-ota -f <firmware.bin location>`
 - Linux/MacOS `python espota.py -r -i <address_of_device> -a homespan-ota -f <firmware.bin location>`
+
+> [!NOTE]
+> Note the use of `-a homespan-ota`
+>
+> `homespan-ota` is the password used to authenticate the OTA update, this can be changed on the WebUI in the Misc section
 
 Once the above is finished with success, use again the same command but replace `firmware.bin` with the location of `littlefs.bin` and also add **`-s`** so it knows it's meant for the `spiffs` partition.
