@@ -22,7 +22,7 @@ No one likes to have to rip the device from its very well put place just to do a
 
 As the project is currently written on top of the Arduino framework, the OTA mechanism was implemented through [ArduinoOTA](https://github.com/JAndrassy/ArduinoOTA) with the help of the [HomeSpan](https://github.com/HomeSpan/HomeSpan) library that also provides the HomeKit functionality.
 
-### Setup
+### Updating
 
 Once you acquire `espota`, you can use the following command to upload `esp32xx-firmware.bin`:
 
