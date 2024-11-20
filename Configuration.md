@@ -20,10 +20,10 @@ This interface can be accessed over the ip address of the ESP32 on port 80.
 
 It is divided into 4 major sections:
 
-- HK Info - Here you'll find essential informtion of HomeKey
-- MQTT - In this section you can configure the connection to the MQTT Broker and each individual MQTT Topic
-- Actions - This is where you can configure a Neopixel or just a simple GPIO pin
-- Misc - Here you'll find settings like Web Authentication, HomeKey color, Device name, etc.
+- [HK Info](#11-hk-info) - Here you'll find essential informtion of HomeKey
+- [MQTT](#12-mqtt) - In this section you can configure the connection to the MQTT Broker and each individual MQTT Topic
+- [Actions](#13-actions) - This is where you can configure a Neopixel or just a simple GPIO pin
+- [Misc](#14-miscellaneous) - Here you'll find settings like Web Authentication, HomeKey color, Device name, etc.
 
 ## 1.1. HK Info
 
