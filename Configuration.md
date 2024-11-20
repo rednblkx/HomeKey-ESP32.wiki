@@ -185,7 +185,7 @@ Here is where you can expect to find any other settings related to various aspec
 This is divided into three subsections as follows:
 
  - [`HomeKit`](#141-homekit)
- - [`PN532`]()
+ - [`PN532`](#142-pn532)
  - [`WebUI`](#143-webui)
  - [`HomeSpan`](#144-homespan)
 
@@ -198,12 +198,12 @@ This is divided into three subsections as follows:
 
 > [!NOTE]
 > The device name field affects the name displayed on the Home app and on Home Assistant.
-
-> [!NOTE]
-> If you set the setup code from the AP page it will not be reflected on this page due to the internal workings of HomeSpan
+>
+> Additionally, if you have set the setup code from the AP page it will not be reflected on this page due to the internal workings of HomeSpan
 
 * `Always Lock on HomeKey` and `Always Unlock on HomeKey` options function as per the name, this will always set the lock entity state to `LOCKED` or `UNLOCKED` upon a succesful HomeKey authentication and also applies to [`HomeKit/HomeKey Triggers`](#132-homekithomekey-triggers) Simple GPIO
 * `Dumb Switch Mode` will make the Lock/Unlock button in the Home app change state without any external validation as it is explained in the [MQTT](#12-mqtt) chapter
+* `SmartLock battery reporting` adds the battery characteristic of HomeKit so you can see the battery level in the Home app that is received on the respective MQTT Topic (see [MQTT Topics](#121-mqtt-topics))
 
 
 ### 1.4.2 PN532
