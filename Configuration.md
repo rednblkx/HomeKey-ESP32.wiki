@@ -1,9 +1,14 @@
 > [!IMPORTANT]
+> Make sure to choose the color of the Wallet card in the [HomeKit](#141-homekit) section before pairing if you care about it
+>
 > The project is primarily using [MQTT](https://en.wikipedia.org/wiki/MQTT) for updating the internal state of the lock and exclusively for sending resulting homekey data.
 >
-> However, there are some simple GPIO implementations so it can be used without MQTT.
+> If you wish to use HomeKit Automations exclusively, make sure to enable the "Dumb Switch Mode" in the [Misc](#14-miscellaneous) section
 >
-> Additionally, HomeKey is not directly linked to the state of the lock and the project is not configured to manipulate the state of the lock upon the usage of homekey by default, however, there are some options implemented for it.
+> Note that HomeKey is not linked to the state of the lock and so the lock state would not change upon usage of the HomeKey.  For this you have the following options:
+> * Configure an automation using the [MQTT Topics](#121-mqtt-topics) through your favorite automations system (see examples for HASS in [Automations](#23-automations) chapter)
+> * Configure GPIO pins in the [Actions](#13-actions) section.
+> * Enable `Always Unlock on HomeKey` or `Always Lock on HomeKey` which make sure to always set the lock state to `Unlocked` or `Locked` upon using HomeKey. Note if using HomeKit Automations, it will not trigger if the lock is already in the desired state.
 
 ## 1. Introducing the Web UI
 
@@ -49,7 +54,7 @@ This section is divided into two subsections as follows:
 
 ### 1.2.1. Broker Connection
 
-![MQTT Broker](image-2.png)
+![MQTT Broker](image-15.png)
 
 This is where you can configure the connection to your MQTT Broker.
 
@@ -62,7 +67,7 @@ This is where you can configure the connection to your MQTT Broker.
 
 ### 1.2.1. MQTT Topics
 
-![MQTT Topics](image-3.png)
+![MQTT Topics](image-16.png)
 
 This subsection is divided into two parts:
 
@@ -74,6 +79,7 @@ This subsection is divided into two parts:
 - `NFC/HK Topic` is is a **subscribable** topic where the resulting HomeKey data(issuer id, endpoint id, reader id) or the UID, ATQA and SAK of a detected NFC Tag is publlished in JSON format
   - `{"issuer_id": "0123456789ABCDEF", "endpoint_id": "0123456789AB", "reader_id": "0123456789ABCDEF", "homekey":true}` - HomeKey payload
   - `{"uid": "012345678","atqa": "04", "sak": "20", "homekey":false}` - Regular NFC Tag Payload
+- `Ignore NFC Tags` is option to prevent publishing data of detected NFC Tags
 - `Lock State Topic` is a **subscribable** topic where the new state of the homekit lock entity can be received
   - The possible values are as follows:
     - `0` - UNLOCKED
@@ -89,9 +95,10 @@ This subsection is divided into two parts:
 - `Lock State Cmd Topic` is a **command** topic that changes the current and target state of the lock entity
 - `Lock Current State Cmd Topic` is a **command** topic that only changes the current state of the lock entity
 - `Lock Target State Cmd Topic` is a **command** topic that only changes the target state of the lock entity
+- `SmartLock battery level Cmd Topic` is a **command** topic that changes the battery level shown in the Home app, useful  if your smart lock doesn't have HomeKit support or if it has HomeKit support but doesn't show the battery level in the Home app
 
 > [!TIP]
-> Some of you might be asking, "what is the difference between the last 3 topics?"
+> Some of you might be asking, "what is the difference between the 3 lock state cmd topics?"
 >
 > HomeKit implements a target data architecture, which results in a present-future type of state that requires for the future to be validated in order to become the present.
 >
@@ -106,6 +113,8 @@ This subsection is divided into two parts:
 > The Lock within HASS uses the `Lock State Cmd Topic` which means it skips the transitional phase and instantly changes the state from `LOCKED` to `UNLOCKED`
 
 #### § 2. Custom State Topics
+
+![MQTT Custom Topics](image-18.png)
 
 This was initially developed to directly control a Nuki lock via its MQTT API and due to this the default values match the ones in Nuki's MQTT API documentation to lock and unlock.
 
@@ -138,7 +147,8 @@ This section is divided into two subsections as follows:
 
 ### 1.3.1 HomeKey/NFC Triggers
 
-![HomeKey/NFC Triggers](image-4.png)
+![HomeKey/NFC Triggers](image-17.png)
+![HomeKey/NFC Triggers](image-19.png)
 
 This was mainly intended as a way to provide feedback on interaction such as lighting up an LED hence the inclusion of Neopixel and has been kept like this.
 
@@ -149,17 +159,21 @@ Both the Neopixel and Simple GPIO are actioned whenever the HomeKey is used rega
 
 ### 1.3.2 HomeKit/HomeKey Triggers
 
-![HomeKit/HomeKey Triggers](image-5.png)
+![HomeKit/HomeKey Triggers](image-20.png)
 
-The Simple GPIO is meant to provide a link between the Lock in the Home App and a GPIO Pin with the addition of it also being used for a successful HomeKey Authentication separate from the above [`HomeKey/NFC Triggers`](#131-homekeynfc-triggers) and an optional momentary state option.
+The Simple GPIO is meant to provide a link between the Lock in the Home App and a GPIO Pin with the addition of it also being used for a successful HomeKey Authentication separate from the above [`HomeKey/NFC Triggers`](#131-homekeynfc-triggers) and it implements an optional momentary state option.
 
 > [!IMPORTANT]
-> Simple GPIO is only configured as output and once active(by assigning a GPIO Pin) the lock entity efectively becomes a dumb switch
+> Simple GPIO is only configured as output and once enabled(by assigning a GPIO Pin) the lock entity efectively becomes a dumb switch
 
 > [!NOTE]
-> The `HK Momentary State` is only relevant for the HomeKey, this won't affect the HomeKit interaction from the Home App.
+> The `Momentary State` has 4 options depending on when you wish to be used:
+> * Disabled
+> * Home App Only
+> * HomeKey Only
+> * Home App + HomeKey Only
 >
-> When using the HomeKey without the momentary state, the state of the lock entity is flipped instead(unless "Always Lock/Unlock on HomeKey" is enabled in the [Misc](#14-miscellaneous) section)
+> When using the HomeKey without the momentary state, the state of the lock entity is just flipped instead unless "Always Lock/Unlock on HomeKey" is enabled in the [Misc](#14-miscellaneous) section
 
 > [!TIP]
 > You can a assign an unused(or random if none are used) GPIO Pin which will make the lock entity act as a dumb switch(meaning no MQTT needed) and usage of HomeKey will be toggling the lock state
@@ -171,31 +185,43 @@ Here is where you can expect to find any other settings related to various aspec
 This is divided into three subsections as follows:
 
  - [`HomeKit`](#141-homekit)
- - [`WebUI`](#142-webui)
- - [`HomeSpan`](#143-homespan)
+ - [`PN532`]()
+ - [`WebUI`](#143-webui)
+ - [`HomeSpan`](#144-homespan)
 
 ### 1.4.1 HomeKit
 
-![HomeKit Configuration](image-6.png)
+![HomeKit Configuration](image-21.png)
 
 > [!TIP]
 > Make sure to set the "HomeKey Card Finish" before pairing to ensure that it is reflected in the Wallet as it is not clear what is the refresh cycle for it when added after pairing
 
-The device name field affects the name displayed on the Home app and on Home Assistant.
+> [!NOTE]
+> The device name field affects the name displayed on the Home app and on Home Assistant.
 
-`Always Lock on HomeKey` and `Always Unlock on HomeKey` options function as per the name, this will always set the lock entity state to `LOCKED` or `UNLOCKED` upon a succesful HomeKey authentication and also applies to [`HomeKit/HomeKey Triggers`](#132-homekithomekey-triggers) Simple GPIO
+> [!NOTE]
+> If you set the setup code from the AP page it will not be reflected on this page due to the internal workings of HomeSpan
 
-### 1.4.2 WebUI
+* `Always Lock on HomeKey` and `Always Unlock on HomeKey` options function as per the name, this will always set the lock entity state to `LOCKED` or `UNLOCKED` upon a succesful HomeKey authentication and also applies to [`HomeKit/HomeKey Triggers`](#132-homekithomekey-triggers) Simple GPIO
+* `Dumb Switch Mode` will make the Lock/Unlock button in the Home app change state without any external validation as it is explained in the [MQTT](#12-mqtt) chapter
 
-![Web UI Configuration](image-7.png)
+
+### 1.4.2 PN532
+![PN532 Tab](image-22.png)
+
+Not much to say about this, here you can choose the GPIO Pins used to communicate with the PN532.
+
+### 1.4.3 WebUI
+
+![Web UI Configuration](image-23.png)
 
 At the moment this only includes the option to enable Authentication for Web Interface.
 
 All endpoints are protected by authentication except for the reboot endpoint (`GET /reboot_device`)
 
-### 1.4.3 HomeSpan
+### 1.4.4 HomeSpan
 
-![HomeSpan Settings](image-8.png)
+![HomeSpan Settings](image-24.png)
 
 This project uses a [fork](https://github.com/rednblkx/HomeSpan) of HomeSpan 1.9.1 as the HomeKit framework and here you can find a couple of options that you can set for it.
 
@@ -217,7 +243,7 @@ This makes it easier to create automations based on this lock entity opposed to 
 
 ### 2.2 Tags
 
-An integration with Home Assistant's Tags is also available, from where you can easily create an automation based on HomeKey or an regular NFC Tag.
+An integration with Home Assistant's Tags is also available, from where you can easily create an automation based on HomeKey or a regular NFC Tag(unless disabled in the [MQTT Topics](#121-mqtt-topics) section).
 
 ![Tags Page](image-10.png)
 
