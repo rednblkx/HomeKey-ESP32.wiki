@@ -66,7 +66,7 @@ Generally any board you get should be fine, however, it is worth noting that mos
 Typically genuine modules will have “ESPRESSIF” etched on the metal casing along with their logo(though wouldn’t rely on it), however, as with the PN532, you might encounter vendors that are not posting representative pictures. Make sure to check the reviews.
 
 > [!TIP]
-> Genuine development boards can be ordered from any of the major distributors like Mouser or Digikey, just search for ESP32, ESP32-C3, etc.
+> Genuine development boards can be ordered from any of the major distributors like [Mouser](https://eu.mouser.com/c/rf-wireless/rf-wireless-development-tools/?b=Espressif%20Systems) or [Digikey](https://www.digikey.ro/en/products/filter/evaluation-boards/rf-rfid-wireless-evaluation-boards/1165?s=N4IgjCBcpgnAHLKoDGUBmBDANgZwKYA0IA9lANogAMIAugL7EC0ALMiGpFnkaRSADYArAGZYSYmCkiWIkMVgCwAdgnhpLAEzzwVWJpFCdsFlU1GG9ekA)
 
 ## 2. NFC Module Wiring
 
