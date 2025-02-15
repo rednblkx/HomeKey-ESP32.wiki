@@ -18,9 +18,11 @@ Make sure you have the following ready:
 > [!TIP]
 > There are some custom PCB boards designed by the community that incorporate an ESP32 and a PN532
 >
-> - [@lollokara](https://github.com/lollokara) did a really nice one with support for an external NFC antenna, RGB LED and 48V input(alongside USB-C), files can be found [here](https://github.com/lollokara/HomeKey-ESP32-PCB) and is available to be ordered from PCBWay directly [here](https://www.pcbway.com/project/shareproject/ESP32_Homekey_77a119d7.html), though it is a bit pricey (~€70, outsourcing is expensive on such low scale)
+> - [@lollokara](https://github.com/lollokara) did a really nice one with an external NFC antenna(sourced separately), RGB LED and 48V input(alongside USB-C), files can be found [here](https://github.com/lollokara/HomeKey-ESP32-PCB) and is available to be ordered from PCBWay [here](https://www.pcbway.com/project/shareproject/ESP32_Homekey_77a119d7.html)(leave options as they are, just go to checkout), though it is a bit pricey (~€70) since it’s being manufactured on demand by PCBWay.
 >
-> - [@darkside9009](https://github.com/darkside9009) also did one with an integrated NFC antenna, it's not open-source, but the board can be ordered from Amazon [here](https://amzn.eu/d/2nCcl1v)
+> - [@darkside9009](https://github.com/darkside9009) made one with an integrated NFC antenna, it's not open-source, but the board can be ordered from Amazon [here](https://amzn.eu/d/2nCcl1v)
+> 
+> BEAR IN MIND: I don’t have any kind of affiliation with the aforementioned products nor with their creators, I just wish to showcase the community’s efforts.
 
 > [!NOTE]
 > Most PN532 boards that you find online will either have low quality components and/or straight up non-genuine IC, see [Buyer’s Guide](#11-buyers-guide) below
