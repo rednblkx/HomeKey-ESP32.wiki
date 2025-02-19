@@ -1,9 +1,11 @@
 > [!IMPORTANT]
 > Make sure to choose the color of the Wallet card in the [HomeKit](#141-homekit) section before pairing if you care about it
 >
+> The default HomeKit setup Code is `46637726` 
+>
 > The project is primarily using [MQTT](https://en.wikipedia.org/wiki/MQTT) for updating the internal state of the lock and exclusively for sending resulting homekey data.
 >
-> If you wish to use HomeKit Automations exclusively, make sure to enable the "Dumb Switch Mode" in the [Misc](#14-miscellaneous) section
+> If you wish to use HomeKit Automations exclusively, make sure to enable the "Dummy" implementation in the [Actions](#14-miscellaneous) section on the Homekit Triggers card
 >
 > Note that HomeKey is not linked to the state of the lock and so the lock state would not change upon usage of the HomeKey.  For this you have the following options:
 > * Configure an automation using the [MQTT Topics](#121-mqtt-topics) through your favorite automations system (see examples for HASS in [Automations](#23-automations) chapter)
@@ -16,7 +18,12 @@ The Web Interface is where you can configure everything for this project(except 
 
 ![Web UI](image.png)
 
-This interface can be accessed over the ip address of the ESP32 on port 80.
+This interface can be accessed on port 80.
+
+> [!TIP]
+> You can access the interface by entering the serial number seen on the Home App followed by `.local`
+>
+> e.g. `HK-A1B2C3D4.local`
 
 It is divided into 4 major sections:
 
@@ -80,6 +87,7 @@ This subsection is divided into two parts:
   - `{"issuer_id": "0123456789ABCDEF", "endpoint_id": "0123456789AB", "reader_id": "0123456789ABCDEF", "homekey":true}` - HomeKey payload
   - `{"uid": "012345678","atqa": "04", "sak": "20", "homekey":false}` - Regular NFC Tag Payload
 - `Ignore NFC Tags` is option to prevent publishing data of detected NFC Tags
+- `Secondary action Topic` is a **subscribable** topic used for the homekey secondary action feature
 - `Lock State Topic` is a **subscribable** topic where the new state of the homekit lock entity can be received
   - The possible values are as follows:
     - `0` - UNLOCKED
@@ -157,9 +165,18 @@ Both the Neopixel and Simple GPIO are actioned whenever the HomeKey is used rega
 > [!NOTE]
 > Any regular NFC Tag detection will also trigger the actions here and is treated as `Auth Failure`.
 
-### 1.3.2 HomeKit/HomeKey Triggers
+#### 2nd action
 
-![HomeKit/HomeKey Triggers](image-20.png)
+The GPIO pin assigned will be triggered when secondary action is triggered. See more in the [Homekey] tab(#142-homekey) of the [Misc](#14-miscellaneous) section.
+
+An LED can also be assigned in [Homekey](#142-homekey) tab of the [Misc](#14-miscellaneous) section which will light up when this is active.
+
+### 1.3.2 HomeKit Triggers
+
+![HomeKit Triggers - Simple GPIO](image-20.png)
+![HomeKit Triggers - Dummy](image-2.png)
+
+#### 1.3.2.1 Simple GPIO
 
 The Simple GPIO is meant to provide a link between the Lock in the Home App and a GPIO Pin with the addition of it also being used for a successful HomeKey Authentication separate from the above [`HomeKey/NFC Triggers`](#131-homekeynfc-triggers) and it implements an optional momentary state option.
 
@@ -175,8 +192,9 @@ The Simple GPIO is meant to provide a link between the Lock in the Home App and 
 >
 > When using the HomeKey without the momentary state, the state of the lock entity is just flipped instead unless "Always Lock/Unlock on HomeKey" is enabled in the [Misc](#14-miscellaneous) section
 
-> [!TIP]
-> You can a assign an unused(or random if none are used) GPIO Pin which will make the lock entity act as a dumb switch(meaning no MQTT needed) and usage of HomeKey will be toggling the lock state
+#### 1.3.2.2 Dummy
+
+The dummy implementation works the same way as Simple GPIO minus the GPIO part as it's meant to enable the use of the lock switch in the Home App without the mqtt validation part as explained in the [MQTT](#12-mqtt) chapter.
 
 ## 1.4 Miscellaneous
 
@@ -202,32 +220,66 @@ This is divided into three subsections as follows:
 > Additionally, if you have set the setup code from the AP page it will not be reflected on this page due to the internal workings of HomeSpan
 
 * `Always Lock on HomeKey` and `Always Unlock on HomeKey` options function as per the name, this will always set the lock entity state to `LOCKED` or `UNLOCKED` upon a succesful HomeKey authentication and also applies to [`HomeKit/HomeKey Triggers`](#132-homekithomekey-triggers) Simple GPIO
-* `Dumb Switch Mode` will make the Lock/Unlock button in the Home app change state without any external validation as it is explained in the [MQTT](#12-mqtt) chapter
 * `SmartLock battery reporting` adds the battery characteristic of HomeKit so you can see the battery level in the Home app that is received on the respective MQTT Topic (see [MQTT Topics](#121-mqtt-topics))
+* `Battery low status Threshold` is the battery level at which the "Battery low" state seen in the Home app should be set
 
+### 1.4.2 HomeKey
 
-### 1.4.2 PN532
+![HomeKey settings](image-3.png)
+
+* `Alt action Initiator Button` - You can assign a button that when pressed before presenting the homekey within the timeframe defined by the Timeout field will trigger an MQTT publish to the "Secondary action Topic" instead of the "Auth Topic" and the [2nd action](#2nd-action) HomeKit trigger.
+* `HomeKey Card Finish` - this sets the color of the HomeKey card in the Wallet app
+
+### 1.4.3 PN532
 ![PN532 Tab](image-22.png)
 
-Not much to say about this, here you can choose the GPIO Pins used to communicate with the PN532.
+Not much to say about this, here you can define the GPIO Pins used to communicate with the PN532.
 
-### 1.4.3 WebUI
+### 1.4.5 HomeSpan
+
+![HomeSpan Settings](image-24.png)
+
+This project uses the [HomeSpan](https://github.com/rednblkx/HomeSpan) library version 1.2.1 as the HomeKit framework and here you can find a couple of options that you can set for it.
+
+The OTA Password is used to authenticate an OTA Update, more info in [Updates](./Updates.md), defaults to `homespan-ota`
+
+The Control Pin and Status LED can be used to enter "Device Configuration mode", see more about it in HomeSpan's [User Guide](https://github.com/HomeSpan/HomeSpan/blob/release-1.9.1/docs/UserGuide.md#device-configuration-mode).
+
+### 1.4.6 Ethernet
+
+![Ethernet settings](image-4.png)
+
+Here is where you can enable the ethernet if you use one of the ESP-IDF supported chips which are as following:
+
+- LAN8720
+- TLK110
+- RTL8201
+- DP83848
+- KSZ8041
+- KSZ8081
+- DM9051
+- W5500
+- KSZ8851
+
+> [!NOTE]
+> Bear in mind though that only the last three chips can be used with all the esp32 models as those are SPI based and have a builtin MAC, the rest use the RMII interface and rely on the MAC of the host which only the regular ESP32 has.
+
+For easier configuration, i've included a couple presets for the following boards:
+
+- Generic W5500
+- T-ETH-Lite-ESP32S3
+- WT32-ETH01
+- Olimex ESP32-POE
+- EST-PoE-32
+- T-ETH-Lite-ESP32
+
+### 1.4.7 WebUI
 
 ![Web UI Configuration](image-23.png)
 
 At the moment this only includes the option to enable Authentication for Web Interface.
 
 All endpoints are protected by authentication except for the reboot endpoint (`GET /reboot_device`)
-
-### 1.4.4 HomeSpan
-
-![HomeSpan Settings](image-24.png)
-
-This project uses a [fork](https://github.com/rednblkx/HomeSpan) of HomeSpan 1.9.1 as the HomeKit framework and here you can find a couple of options that you can set for it.
-
-The OTA Password is used to authenticate an OTA Update, more info in [Updates](./Updates.md), defaults to `homespan-ota`
-
-Recommend reading HomeSpan's [documentation](https://github.com/HomeSpan/HomeSpan/blob/release-1.9.1/docs/UserGuide.md) for the Control Pin and Status LED.
 
 ## 2. Home Assistant
 
