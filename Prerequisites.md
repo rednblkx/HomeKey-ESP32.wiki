@@ -8,12 +8,12 @@
 
 Make sure you have the following ready:
 
-- A development board with an ESP32 chip, any board should be fine as long as it has an ESP32, ESP32-C3 chip
+- A development board with an ESP32 chip (ESP32, ESP32-C3 or ESP32-S3)
 
 - A PN532 NFC Module
   - The SPI protocol needs to be used
     - For the red board from Elechouse(or clones), there should be a [DIP Switch](https://en.wikipedia.org/wiki/DIP_switch) on it and a small table to the side that indicates the switches states for each protocol, for SPI this should be 0 and 1 which means left ⬅️ switch down ⬇️ and right ➡️ switch up ⬆️
-  - Avoid using long wires between the PN532 and ESP32 or you’ll run into stability issues or connectivity issues
+  - Avoid using long wires between the PN532 and ESP32 for the best connectivity
 
 > [!TIP]
 > There are some custom PCB boards designed by the community that incorporate an ESP32 and a PN532
