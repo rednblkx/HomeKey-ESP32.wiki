@@ -117,8 +117,6 @@ Default pinout for the [ESP32-S3 variant](https://github.com/espressif/arduino-e
 
 **1. [@lollokara](https://github.com/lollokara)'s [board](https://github.com/lollokara/HomeKey-ESP32-PCB) (ESP32-C3)**
 
-![image](https://github.com/user-attachments/assets/0f31cf62-6f79-4389-82e6-f99bc1e6b8e5)
-
 GPIO Pins used for the NFC Chip (to be assigned in the WebUI):
 
 - SS: GPIO7
