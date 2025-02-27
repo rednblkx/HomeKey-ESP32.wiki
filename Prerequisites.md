@@ -75,35 +75,53 @@ Typically genuine modules will have “ESPRESSIF” etched on the metal casing a
 > [!WARNING]
 > Both the ESP32 and the PN532 have to be using the same power supply otherwise they won’t be able to communicate.
 
-The pins used can be changed from WebUI, however, the default pinout follows the Arduino defaults for SPI and for an ESP32 it is as following:
+> [!TIP]
+> The GPIO pins used for the PN532 can be changed from WebUI (see [Misc - PN532](https://github.com/rednblkx/HomeKey-ESP32/wiki/Configuration#143-pn532))
+
+The default pinout is the one defined in [Arduino-ESP32](https://github.com/espressif/arduino-esp32/tree/master) and differs depending on the chip variant. You can find below the pins used on each variant. 
+
+Default pinout for the [ESP32 variant](https://github.com/espressif/arduino-esp32/blob/master/variants/esp32/pins_arduino.h):
 
 | ESP32 Pin   | <-> | PN532 Pin |
 | ----------- | --- | --------- |
-|     VCC/3V3 | <-> |    VCC*   |
+|   VCC/3V3   | <-> |    VCC*   |
 |     GND     | <-> |    GND    |
 |    GPIO18   | <-> |    SCK    |
 |    GPIO19   | <-> |    MISO   |
 |    GPIO23   | <-> |    MOSI   |
 |    GPIO5    | <-> |    SS     |
 
-> [!TIP]
-> See below for default pinout on other ESP32 variants
+Default pinout for the [ESP32-C3 variant](https://github.com/espressif/arduino-esp32/blob/master/variants/esp32c3/pins_arduino.h):
 
-### Examples
+| ESP32-C3 Pin | <-> | PN532 Pin |
+| -----------  | --- | --------- |
+|   VCC/3V3    | <-> |    VCC*   |
+|     GND      | <-> |    GND    |
+|    GPIO4     | <-> |    SCK    |
+|    GPIO5     | <-> |    MISO   |
+|    GPIO6     | <-> |    MOSI   |
+|    GPIO7     | <-> |    SS     |
 
-**1. MH-ET D1 Mini (ESP32)**
+Default pinout for the [ESP32-S3 variant](https://github.com/espressif/arduino-esp32/blob/master/variants/esp32s3/pins_arduino.h):
 
-Related SPI pins are located here
+| ESP32-S3 Pin | <-> | PN532 Pin |
+| -----------  | --- | --------- |
+|   VCC/3V3    | <-> |    VCC*   |
+|     GND      | <-> |    GND    |
+|    GPIO12    | <-> |    SCK    |
+|    GPIO13    | <-> |    MISO   |
+|    GPIO11    | <-> |    MOSI   |
+|    GPIO10    | <-> |    SS     |
 
-![image](https://github.com/rednblkx/HomeKey-ESP32/assets/29458132/faf15980-eefb-4b82-a4a3-d5d85053c74e)
+### 2.1 Community PCB Boards
 
-**2. ESP32-C3-DevKitM-1 (ESP32-C3)**
+**1. [@lollokara](https://github.com/lollokara)'s board (ESP32-C3)**
 
-Related SPI Pins are
+![image](https://github.com/user-attachments/assets/0f31cf62-6f79-4389-82e6-f99bc1e6b8e5)
+
+GPIO Pins used for the NFC Chip (to be assigned in the WebUI):
 
 - SS: GPIO7
 - SCK: GPIO4
 - MISO: GPIO5
 - MOSI: GPIO6
-
-![](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/_images/esp32-c3-devkitm-1-v1-pinout.png)
