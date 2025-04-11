@@ -119,7 +119,7 @@ Default pinout for the [ESP32-S3 variant](https://github.com/espressif/arduino-e
 
 GPIO Pins used for the NFC Chip (to be assigned in the WebUI):
 
-- SS: GPIO7
-- SCK: GPIO4
-- MISO: GPIO5
-- MOSI: GPIO6
+- SS: GPIO6
+- SCK: GPIO5
+- MISO: GPIO4
+- MOSI: GPIO7
